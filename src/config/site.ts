@@ -18,15 +18,17 @@ export interface StoreLocation {
 export const siteConfig = {
   name: "Armazém Natural",
   legalName: "Armazém Natural Dourados",
-  tagline: "Produtos naturais para todo tipo de rotina",
+  tagline: "Produtos naturais, suplementos e padaria funcional em Dourados-MS",
   description:
-    "Alimentos naturais, orgânicos e suplementos de qualidade para a sua saúde e bem-estar.",
+    "Produtos naturais, suplementos, vitaminas e padaria funcional em Dourados/MS. Duas lojas físicas e atendimento direto pelo WhatsApp.",
   city: "Dourados",
   state: "MS",
 
-  // O cliente ainda não possui um domínio próprio registrado. Defina
-  // NEXT_PUBLIC_SITE_URL quando o domínio final for escolhido — ver .env.example.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.armazemnatural.com.br",
+  // Domínio ainda não é 100% definitivo — "armazemnaturaldds.com.br" é o
+  // palpite mais provável do cliente no momento desta configuração.
+  // Confirme o domínio real antes de publicar e ajuste NEXT_PUBLIC_SITE_URL
+  // nas variáveis de ambiente da Vercel (não precisa editar este arquivo).
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.armazemnaturaldds.com.br",
 
   whatsapp: {
     e164: "5567998180816",

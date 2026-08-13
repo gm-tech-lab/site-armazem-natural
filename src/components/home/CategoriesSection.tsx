@@ -8,7 +8,7 @@ export function CategoriesSection() {
   return (
     <Section id="categorias" padding="lg" className="scroll-mt-36" fullHeight>
       <div className="text-center mb-10">
-        <span className="text-xs font-semibold uppercase tracking-widest text-secondary">Explore nossas seções</span>
+        <span className="text-xs font-semibold uppercase tracking-widest text-secondary-deep">Explore nossas seções</span>
         <Heading as="h2" size="lg" className="text-primary mt-2">
           Categorias Selecionadas
         </Heading>

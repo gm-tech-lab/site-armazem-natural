@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { useCart } from "@/features/cart/presentation/CartContext";
 import { buildWhatsAppLink } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 import type { Product } from "@/features/catalog/domain/entities/product";
 
 interface ProductDetailActionsProps {
@@ -32,6 +33,12 @@ export const ProductDetailActions: React.FC<ProductDetailActionsProps> = ({ prod
       },
       quantity,
     );
+    trackEvent("add_to_cart", {
+      product_slug: product.slug,
+      category: product.categorySlug,
+      has_price: product.priceInBRL !== undefined,
+      quantity,
+    });
     setJustAdded(true);
     setQuantity(1);
     window.setTimeout(() => setJustAdded(false), 2200);
@@ -91,6 +98,7 @@ export const ProductDetailActions: React.FC<ProductDetailActionsProps> = ({ prod
         size="md"
         leftIcon={<WhatsAppIcon fontSize="small" />}
         className="w-fit"
+        onClick={() => trackEvent("whatsapp_click", { origin: "produto", product_slug: product.slug })}
       >
         Perguntar sobre este produto
       </LinkButton>

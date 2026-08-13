@@ -93,8 +93,11 @@ export const legalDocuments: Record<"terms" | "privacy", LegalDocument> = {
         paragraphs: [
           "Usamos cookies/armazenamento local estritamente necessários para lembrar o seu " +
             "consentimento a este aviso e, futuramente, para salvar preferências de navegação " +
-            "(como categorias visitadas recentemente). Hoje o site não usa cookies de terceiros " +
-            "para publicidade ou rastreamento entre sites.",
+            "(como categorias visitadas recentemente).",
+          "Se você aceitar este aviso, também ativamos o Google Analytics para entender quantas " +
+            "pessoas visitam o site e quais páginas são mais acessadas — esses cookies de medição " +
+            "só são carregados depois do seu aceite, nunca antes. Se você recusar, o Google " +
+            "Analytics não é carregado. Hoje o site não usa cookies de terceiros para publicidade.",
           "Você pode apagar esses dados a qualquer momento nas configurações de privacidade do " +
             "seu navegador — isso fará este aviso aparecer novamente na próxima visita.",
         ],

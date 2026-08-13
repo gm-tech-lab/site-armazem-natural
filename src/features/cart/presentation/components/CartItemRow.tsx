@@ -24,6 +24,7 @@ export const CartItemRow: React.FC<CartItemRowProps> = ({ item, onIncrease, onDe
         containerClassName="w-16 h-16 rounded-xl shrink-0"
         className="object-cover"
         fill
+        sizes="64px"
       />
 
       <div className="flex-1 min-w-0">

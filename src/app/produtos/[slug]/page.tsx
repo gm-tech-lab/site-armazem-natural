@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/shared/Breadcrumb";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { ProductDetailActions } from "@/features/catalog/presentation/components/ProductDetailActions";
 import { RelatedProducts } from "@/features/catalog/presentation/components/RelatedProducts";
+import { TrackProductView } from "@/features/catalog/presentation/components/TrackProductView";
 import { getProductBySlug } from "@/features/catalog/infrastructure/container";
 import { PRODUCTS } from "@/features/catalog/infrastructure/data/products.data";
 import { getCategoryBySlug } from "@/features/catalog/domain/entities/product-category";
@@ -59,10 +60,8 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }}
-      />
+      <TrackProductView slug={product.slug} category={product.categorySlug} hasPrice={product.priceInBRL !== undefined} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd(product)) }} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -77,7 +76,14 @@ export default async function ProdutoPage({ params }: ProdutoPageProps) {
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-primary/5">
-            <OptimizedImage src={product.imageUrl} alt={product.name} fill containerClassName="w-full h-full" className="object-cover" />
+            <OptimizedImage
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              containerClassName="w-full h-full"
+              className="object-cover"
+            />
             {product.badge && (
               <span className="absolute top-4 right-4 bg-secondary text-white text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full shadow-sm">
                 {product.badge}
