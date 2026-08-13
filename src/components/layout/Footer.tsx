@@ -213,7 +213,21 @@ export const Footer: React.FC = () => {
 
                 {/* Bottom copyright */}
                 <div className="mt-12 pt-6 border-t border-stone-800/80 flex flex-col md:flex-row items-center justify-between text-xs text-stone-500 gap-4">
-                    <p>© {new Date().getFullYear()} {siteConfig.legalName}. Todos os direitos reservados.</p>
+                    <div className="flex flex-col md:flex-row items-center gap-1 md:gap-3 text-center md:text-left">
+                        <p>© {new Date().getFullYear()} {siteConfig.legalName}. Todos os direitos reservados.</p>
+                        <span aria-hidden className="hidden md:inline">•</span>
+                        <p>
+                            Desenvolvido por{" "}
+                            <a
+                                href="https://gmtechlab.com.br"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium hover:text-tertiary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tertiary rounded-sm"
+                            >
+                                GM Tech Lab
+                            </a>
+                        </p>
+                    </div>
                     <div className="flex gap-4">
                         <button
                             type="button"
