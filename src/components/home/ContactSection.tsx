@@ -1,3 +1,5 @@
+"use client";
+
 import type { ComponentType } from "react";
 import type { SvgIconProps } from "@mui/material/SvgIcon";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
@@ -8,6 +10,7 @@ import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import { Section } from "@/components/ui/Section";
 import { Heading } from "@/components/ui/Heading";
 import { siteConfig, buildWhatsAppLink } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 const whatsAppMessage = `Olá, ${siteConfig.name}! Gostaria de tirar uma dúvida.`;
 
@@ -17,6 +20,7 @@ interface ContactChannel {
   value: string;
   href: string;
   highlight?: boolean;
+  event: string;
 }
 
 const CHANNELS: ContactChannel[] = [
@@ -26,24 +30,28 @@ const CHANNELS: ContactChannel[] = [
     value: siteConfig.whatsapp.display,
     href: buildWhatsAppLink(whatsAppMessage),
     highlight: true,
+    event: "whatsapp_click",
   },
   {
     icon: InstagramIcon,
     label: "Instagram",
     value: siteConfig.instagram.handle,
     href: siteConfig.instagram.url,
+    event: "instagram_click",
   },
   {
     icon: FacebookIcon,
     label: "Facebook",
     value: "Armazém Natural",
     href: siteConfig.facebook.url,
+    event: "facebook_click",
   },
   {
     icon: PhoneIcon,
     label: "Ligar",
     value: siteConfig.phone.display,
     href: `tel:+${siteConfig.phone.e164}`,
+    event: "call_click",
   },
 ];
 
@@ -73,6 +81,7 @@ export function ContactSection() {
               href={channel.href}
               target={isTel ? undefined : "_blank"}
               rel={isTel ? undefined : "noopener noreferrer"}
+              onClick={() => trackEvent(channel.event, { origin: "contato" })}
               className={`flex flex-col items-center text-center gap-3 rounded-2xl p-8 transition-all duration-200 ${
                 channel.highlight
                   ? "bg-primary text-white hover:bg-primary-hover shadow-md hover:shadow-lg"

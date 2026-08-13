@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import PauseIcon from "@mui/icons-material/Pause";
+import PlayArrowIcon from "@mui/icons-material/PlayArrow";
 import { Heading } from "@/components/ui/Heading";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { formatPriceBRL } from "@/lib/format";
@@ -26,14 +28,29 @@ export function BakeryShowcase({ products }: BakeryShowcaseProps) {
     Boolean(product.imageUrl),
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  // Começa pausado para quem prefere menos movimento (WCAG 2.2.2 e
+  // `prefers-reduced-motion`) — inicializador "preguiçoso" só roda no
+  // cliente (useState não executa durante SSR), então é seguro checar
+  // `window` direto aqui, sem precisar de um efeito para o valor inicial.
+  const [isPaused, setIsPaused] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
-    if (slides.length <= 1) return;
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handleChange = (event: MediaQueryListEvent) => setIsPaused(event.matches);
+    query.addEventListener("change", handleChange);
+    return () => query.removeEventListener("change", handleChange);
+  }, []);
+
+  useEffect(() => {
+    if (slides.length <= 1 || isPaused || isHovered) return;
     const timer = setInterval(() => {
       setActiveIndex((index) => (index + 1) % slides.length);
     }, AUTO_ADVANCE_MS);
     return () => clearInterval(timer);
-  }, [slides.length]);
+  }, [slides.length, isPaused, isHovered]);
 
   if (slides.length === 0) return null;
 
@@ -42,7 +59,13 @@ export function BakeryShowcase({ products }: BakeryShowcaseProps) {
   }
 
   return (
-    <div className="absolute inset-0">
+    <div
+      className="absolute inset-0"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onFocus={() => setIsHovered(true)}
+      onBlur={() => setIsHovered(false)}
+    >
       {slides.map((product, index) => {
         const isActive = index === activeIndex;
         return (
@@ -62,7 +85,14 @@ export function BakeryShowcase({ products }: BakeryShowcaseProps) {
                 aria-label="Ver próxima foto da padaria"
                 className="absolute inset-0 w-full h-full cursor-pointer"
               >
-                <Image src={product.imageUrl} alt={product.name} fill priority={index === 0} className="object-cover" />
+                <Image
+                  src={product.imageUrl}
+                  alt={product.name}
+                  fill
+                  sizes="100vw"
+                  priority={index === 0}
+                  className="object-cover"
+                />
               </button>
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent pointer-events-none" />
 
@@ -107,18 +137,29 @@ export function BakeryShowcase({ products }: BakeryShowcaseProps) {
       })}
 
       {slides.length > 1 && (
-        <div className="absolute top-8 sm:top-10 inset-x-0 flex justify-center gap-2 z-30">
-          {slides.map((product, index) => (
-            <button
-              key={product.slug}
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Ver foto ${index + 1} de ${slides.length}`}
-              aria-current={index === activeIndex}
-              className={`h-1.5 rounded-full transition-all cursor-pointer ${index === activeIndex ? "w-8 bg-white" : "w-4 bg-white/40 hover:bg-white/60"
-                }`}
-            />
-          ))}
+        <div className="absolute top-8 sm:top-10 inset-x-0 flex items-center justify-center gap-3 z-30">
+          <div className="flex gap-2">
+            {slides.map((product, index) => (
+              <button
+                key={product.slug}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Ver foto ${index + 1} de ${slides.length}`}
+                aria-current={index === activeIndex}
+                className={`h-1.5 rounded-full transition-all cursor-pointer ${index === activeIndex ? "w-8 bg-white" : "w-4 bg-white/40 hover:bg-white/60"
+                  }`}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsPaused((paused) => !paused)}
+            aria-label={isPaused ? "Continuar apresentação automática das fotos" : "Pausar apresentação automática das fotos"}
+            aria-pressed={isPaused}
+            className="w-7 h-7 rounded-full bg-black/30 hover:bg-black/50 backdrop-blur-sm flex items-center justify-center text-white cursor-pointer transition-colors"
+          >
+            {isPaused ? <PlayArrowIcon sx={{ fontSize: 16 }} /> : <PauseIcon sx={{ fontSize: 16 }} />}
+          </button>
         </div>
       )}
     </div>

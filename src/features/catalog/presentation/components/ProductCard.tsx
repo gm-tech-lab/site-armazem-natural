@@ -11,6 +11,7 @@ import { formatPriceBRL } from "@/lib/format";
 import { getCategoryBySlug } from "@/features/catalog/domain/entities/product-category";
 import type { Product } from "@/features/catalog/domain/entities/product";
 import { useCart } from "@/features/cart/presentation/CartContext";
+import { trackEvent } from "@/lib/analytics";
 
 interface ProductCardProps {
   product: Product;
@@ -29,6 +30,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
       priceUnit: product.priceUnit,
       imageUrl: product.imageUrl,
     });
+    trackEvent("add_to_cart", {
+      product_slug: product.slug,
+      category: product.categorySlug,
+      has_price: product.priceInBRL !== undefined,
+    });
     setJustAdded(true);
     window.setTimeout(() => setJustAdded(false), 1600);
   }
@@ -40,6 +46,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           src={product.imageUrl}
           alt={product.name}
           fill
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
           containerClassName="w-full h-full"
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />

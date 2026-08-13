@@ -24,15 +24,15 @@ export function AboutSection() {
     <Section id="sobre-nos" padding="lg" className="scroll-mt-36" fullHeight>
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center mb-16">
         <div className="flex flex-col gap-4">
-          <span className="text-xs font-semibold uppercase tracking-widest text-secondary">Sobre nós</span>
+          <span className="text-xs font-semibold uppercase tracking-widest text-secondary-deep">Sobre nós</span>
           <Heading as="h2" size="lg" className="text-primary">
             Uma loja natural para todo mundo
           </Heading>
           <p className="text-stone-600 max-w-xl">
-            O {siteConfig.name} nasceu para reunir, em {siteConfig.city}-{siteConfig.state}, tudo o que envolve um
-            estilo de vida mais saudável: produtos a granel, suplementos, vitaminas e uma padaria própria com
-            receitas naturais. Nosso objetivo é simples — abrir esse universo para mais gente, inclusive quem
-            ainda não faz parte dele.
+            O {siteConfig.name} reúne mais de 250 itens em {siteConfig.city}-{siteConfig.state}: produtos a
+            granel, suplementos, vitaminas, fitoterápicos e uma padaria própria com receitas naturais, distribuídos
+            entre nossas duas lojas físicas. Nosso objetivo é simples — abrir esse universo para mais gente,
+            inclusive quem ainda não faz parte dele.
           </p>
         </div>
         <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden shadow-2xl">
@@ -40,6 +40,7 @@ export function AboutSection() {
             src="/images/about_store.png"
             alt={`Interior acolhedor de uma loja ${siteConfig.name}`}
             fill
+            sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
           />
         </div>

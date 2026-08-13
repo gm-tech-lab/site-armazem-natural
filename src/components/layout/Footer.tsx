@@ -13,6 +13,7 @@ import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import { Container } from "@/components/ui/Container";
 import { siteConfig, buildWhatsAppLink } from "@/config/site";
 import { useLegalModal } from "@/components/layout/LegalModalProvider";
+import { trackEvent } from "@/lib/analytics";
 
 const whatsAppMessage = `Olá! Vi o site e gostaria de saber mais sobre os produtos do ${siteConfig.name}.`;
 
@@ -37,6 +38,7 @@ export const Footer: React.FC = () => {
                                 src="/logo-fundo-verde.svg"
                                 alt="Armazém Natural"
                                 fill
+                                sizes="320px"
                                 className="object-contain scale-[1.75] origin-center"
                                 priority
                             />
@@ -70,6 +72,7 @@ export const Footer: React.FC = () => {
                                 href={buildWhatsAppLink(whatsAppMessage)}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={() => trackEvent("whatsapp_click", { origin: "footer_social" })}
                                 className={`${iconLinkClass} hover:bg-emerald-600 hover:text-white`}
                                 aria-label="Fale conosco no WhatsApp"
                             >
@@ -147,7 +150,11 @@ export const Footer: React.FC = () => {
                             <li className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2">
                                 <div className="flex items-center gap-2">
                                     <PhoneIcon fontSize="small" className="text-tertiary shrink-0" />
-                                    <a href={`tel:+${siteConfig.phone.e164}`} className="hover:text-tertiary transition-colors">
+                                    <a
+                                        href={`tel:+${siteConfig.phone.e164}`}
+                                        onClick={() => trackEvent("call_click", { origin: "footer" })}
+                                        className="hover:text-tertiary transition-colors"
+                                    >
                                         {siteConfig.phone.display}
                                     </a>
                                 </div>
@@ -157,6 +164,7 @@ export const Footer: React.FC = () => {
                                         href={buildWhatsAppLink(whatsAppMessage)}
                                         target="_blank"
                                         rel="noopener noreferrer"
+                                        onClick={() => trackEvent("whatsapp_click", { origin: "footer_contact" })}
                                         className="hover:text-tertiary transition-colors font-medium"
                                     >
                                         {siteConfig.whatsapp.display}
@@ -166,7 +174,11 @@ export const Footer: React.FC = () => {
 
                             <li className="flex items-center justify-center md:justify-start gap-2.5">
                                 <EmailIcon fontSize="small" className="text-tertiary shrink-0" />
-                                <a href={`mailto:${siteConfig.email}`} className="hover:text-tertiary transition-colors break-all">
+                                <a
+                                    href={`mailto:${siteConfig.email}`}
+                                    onClick={() => trackEvent("email_click", { origin: "footer" })}
+                                    className="hover:text-tertiary transition-colors break-all"
+                                >
                                     {siteConfig.email}
                                 </a>
                             </li>

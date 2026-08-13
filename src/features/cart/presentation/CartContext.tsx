@@ -4,6 +4,7 @@ import React, { createContext, useContext, useMemo, useState, useCallback, useSy
 import type { CartItem } from "@/features/cart/domain/entities/cart-item";
 import { buildWhatsAppOrderMessage } from "@/features/cart/application/use-cases/build-whatsapp-order-message";
 import { buildWhatsAppLink } from "@/config/site";
+import { trackEvent } from "@/lib/analytics";
 
 const STORAGE_KEY = "armazem-natural:cart";
 const EMPTY_ITEMS: CartItem[] = [];
@@ -114,7 +115,12 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const sendOrderViaWhatsApp = useCallback(() => {
     const current = readItems();
     if (current.length === 0) return;
-    const { message } = buildWhatsAppOrderMessage(current);
+    const { message, subtotalInBRL, hasUnpricedItems } = buildWhatsAppOrderMessage(current);
+    trackEvent("cart_whatsapp_send", {
+      items_count: current.reduce((sum, item) => sum + item.quantity, 0),
+      subtotal_brl: subtotalInBRL,
+      has_unpriced_items: hasUnpricedItems,
+    });
     window.open(buildWhatsAppLink(message), "_blank", "noopener,noreferrer");
   }, []);
 

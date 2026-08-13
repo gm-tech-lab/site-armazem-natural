@@ -51,7 +51,7 @@ export const ProductsSidebarFilter: React.FC<ProductsSidebarFilterProps> = ({ op
                 type="button"
                 onClick={() => onChange(option.value)}
                 aria-current={isActive ? "true" : undefined}
-                className={`inline-flex min-h-10 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors cursor-pointer ${
+                className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors cursor-pointer ${
                   isActive
                     ? "border-primary bg-primary text-white"
                     : "border-stone-200 bg-surface text-stone-600 hover:bg-stone-100"

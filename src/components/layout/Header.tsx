@@ -15,8 +15,14 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { CartButton } from "@/features/cart/presentation/components/CartButton";
 import { siteConfig, buildWhatsAppLink } from "@/config/site";
 import { NAV_ITEMS } from "@/config/nav";
+import { trackEvent } from "@/lib/analytics";
 
 const whatsAppMessage = `Olá! Vim pelo site do ${siteConfig.name} e gostaria de mais informações.`;
+
+function goToProductSearch() {
+  document.getElementById("produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  window.setTimeout(() => document.getElementById("busca-produtos")?.focus(), 400);
+}
 
 export const Header: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -93,6 +99,7 @@ export const Header: React.FC = () => {
           <div className="hidden md:flex items-center gap-1">
             <button
               type="button"
+              onClick={goToProductSearch}
               aria-label="Buscar produtos"
               className="w-10 h-10 rounded-full flex items-center justify-center text-stone-600 hover:bg-stone-100 hover:text-primary transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
@@ -109,6 +116,7 @@ export const Header: React.FC = () => {
               size="sm"
               leftIcon={<PhoneInTalkIcon fontSize="small" />}
               className="ml-2"
+              onClick={() => trackEvent("whatsapp_click", { origin: "header_desktop" })}
             >
               Fale Conosco
             </LinkButton>
@@ -157,6 +165,7 @@ export const Header: React.FC = () => {
                 size="md"
                 leftIcon={<PhoneInTalkIcon fontSize="small" />}
                 className="w-full text-center justify-center"
+                onClick={() => trackEvent("whatsapp_click", { origin: "header_mobile" })}
               >
                 Fale pelo WhatsApp
               </LinkButton>

@@ -6,6 +6,10 @@
     --color-primary-light: #41684d;
     --color-secondary: #D37A53;
     --color-secondary-hover: #be6742;
+    /* Mesmo matiz do secondary, escurecido para passar no contraste AA
+       (4.5:1) em texto pequeno sobre fundo claro — o secondary puro fica em
+       ~3.15:1, abaixo do mínimo. Usar só para texto, nunca como fundo. */
+    --color-secondary-deep: #a85a38;
     --color-tertiary: #E6B34B;
     --color-tertiary-hover: #d2a037;
     --color-neutral-bg: #F9F8F4;

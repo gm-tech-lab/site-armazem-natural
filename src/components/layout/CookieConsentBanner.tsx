@@ -6,6 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { useCookieConsent } from "@/hooks/use-cookie-consent";
 import { useLegalModal } from "@/components/layout/LegalModalProvider";
 
+// Não há evento de "recusa" aqui de propósito: o GA4 só carrega DEPOIS do
+// aceite (ver AnalyticsGate.tsx), então uma recusa nunca chega a existir
+// nas métricas — é exatamente o comportamento que a Política de Privacidade
+// promete. O aceite em si já aparece naturalmente no GA4 como page_view,
+// assim que o script é montado.
 export const CookieConsentBanner: React.FC = () => {
   const { hasResponded, accept, decline } = useCookieConsent();
   const { openModal } = useLegalModal();

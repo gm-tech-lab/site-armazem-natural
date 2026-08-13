@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import SearchIcon from "@mui/icons-material/Search";
 import { ProductGrid } from "@/features/catalog/presentation/components/ProductGrid";
 import { ProductsSidebarFilter, type ProductsFilterOption } from "@/features/catalog/presentation/components/ProductsSidebarFilter";
@@ -8,6 +8,7 @@ import { CATEGORY_ICON_MAP } from "@/features/catalog/presentation/components/Ca
 import { PRODUCT_CATEGORIES, getCategoryBySlug } from "@/features/catalog/domain/entities/product-category";
 import { Button } from "@/components/ui/Button";
 import { matchesQuery } from "@/lib/search";
+import { trackEvent } from "@/lib/analytics";
 import type { Product } from "@/features/catalog/domain/entities/product";
 
 const PAGE_SIZE = 9;
@@ -50,9 +51,19 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ products, init
   const visibleProducts = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
 
+  useEffect(() => {
+    if (!query.trim()) return;
+    const timer = window.setTimeout(() => {
+      trackEvent("product_search", { termo_busca: query.trim(), resultados_count: filtered.length });
+    }, 600);
+    return () => window.clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- só dispara quando o texto muda, não a cada re-filtro
+  }, [query]);
+
   function handleFilterChange(value: string) {
     setActiveFilter(value);
     setVisibleCount(PAGE_SIZE);
+    trackEvent("category_filter", { categoria_slug: value });
   }
 
   function handleQueryChange(value: string) {
